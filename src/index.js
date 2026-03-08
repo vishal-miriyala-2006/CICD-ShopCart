@@ -5,6 +5,7 @@ const responseTime = require('response-time');
 
 const {PORT, DB_ALTER, DB_FORCE, NODE_ENV} = require('./config/server_config');
 const ApiRouter = require('./routes/api_router');
+const { pingCheck } = require('./controllers/ping_controller');
 
 const db = require('./config/db_config');
 const { syncDbInOrder } = require('./models');
@@ -21,6 +22,11 @@ app.use(cookieParser());
 app.use(bodyParser.json());
 app.use(bodyParser.text());
 app.use(bodyParser.urlencoded({extended: true}));
+
+// Direct ping route
+app.get('/ping', (req, res) => {
+    return res.json({ message: 'pong' });
+});
 
 app.use('/api', ApiRouter); // if any req comes with url starting with /api
 
