@@ -1,0 +1,29 @@
+name: "deploy to aws"
+
+on: 
+    workflow_dispatch: 
+
+jobs:
+    deploy:
+        runs-on: self-hosted
+        steps:
+            - name: "set up node"
+              uses:  actions/setup-node@v4
+              with:
+                node-version: "22"
+            
+            - name: "checkout the code"
+              uses:  actions/checkout@v4
+
+            - name: "install dependencies"
+              run: npm install
+
+            - name: "install pm2"
+              run: npm i pm2 -g
+
+            - name: "Run the test"
+              run: npm test
+
+            - name: "deploy to aws"
+              run: pm2 start src/index.js
+            
