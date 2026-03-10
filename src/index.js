@@ -25,7 +25,9 @@ app.use(bodyParser.urlencoded({extended: true}));
 
 // Direct ping route
 app.get('/ping', (req, res) => {
-    return res.send("pong")
+    return res.json({
+        message:'pong'
+    })
 });
 
 app.use('/api', ApiRouter); // if any req comes with url starting with /api

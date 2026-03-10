@@ -18,12 +18,9 @@ jobs:
             - name: "install dependencies"
               run: npm install
 
-            - name: "install pm2"
-              run: npm i pm2 -g
-
             - name: "Run the test"
               run: npm test
 
             - name: "deploy to aws"
-              run: pm2 start src/index.js
+              run: pm2 restart server
             
